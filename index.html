@@ -68,7 +68,7 @@ nav.dark{color:var(--paper)}
 .mk a+a{border-top:1.5px solid #cfcdc5;margin-top:4px;padding-top:14px}
 .mk svg{height:58px;width:auto;overflow:visible}
 .mk span{font-size:14px;font-weight:600;letter-spacing:.2em;white-space:nowrap}
-@media (max-width:760px){.mk{display:none}.hw span{font-size:17vw}}
+@media (max-width:760px){.hw span{font-size:17vw}}
 .portrait{clip-path:inset(0% 0% 0% 0%);position:absolute;left:50%;bottom:-43vh;height:149vh;aspect-ratio:1184/1328;transform:translateX(-50%);z-index:2;transform-origin:50% 0}
 .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom}
 .portrait .reveal-img{filter:grayscale(1) contrast(1.4) brightness(1.05);clip-path:circle(0px at 50% 50%)}
@@ -199,6 +199,11 @@ html,body{overflow-x:clip}
   nav{transition:color .4s,background .3s}
   nav.scrolled{background:rgba(241,239,233,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
   nav.scrolled.dark{background:rgba(15,17,16,.88)}
+  .portrait{width:140vw!important;height:auto!important;bottom:-2vh!important}
+  .mk{left:12px;bottom:3vh;padding:10px 10px 6px;border-radius:14px;background:rgba(244,243,239,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 8px 24px -10px rgba(0,0,0,.35)}
+  .mk-label{font-size:10px;gap:6px;margin-bottom:6px}.mk-label::before{width:5px;height:5px}
+  .mk a{gap:5px;padding:6px 2px}.mk a+a{padding-top:9px;margin-top:2px}
+  .mk svg{height:32px}.mk span{font-size:8.5px;letter-spacing:.14em}
   .float-wa{width:52px;height:52px;right:16px;bottom:16px}
 }
 </style>
@@ -427,14 +432,16 @@ if(window.gsap && !reduce){
   gsap.from(".hw i",{yPercent:110,duration:1.1,ease:"power4.out",stagger:.045,delay:.2});
   gsap.to("#hw1",{x:12,duration:3.5,ease:"sine.inOut",yoyo:true,repeat:-1});
   gsap.to("#hw2",{x:-12,duration:3.5,ease:"sine.inOut",yoyo:true,repeat:-1});
-  gsap.from(".mk",{x:-40,opacity:0,duration:1,delay:.6,ease:"power3.out"});
+  gsap.from(".mk > *",{x:-40,opacity:0,duration:1,delay:.6,stagger:.08,ease:"power3.out"});
   // hero scroll scene (pinned)
   document.querySelectorAll(".bw-row").forEach(r=>{const d=+r.dataset.dir;gsap.fromTo(r,{xPercent:d<0?0:-33.33},{xPercent:d<0?-33.33:0,duration:30,ease:"none",repeat:-1});});
   const sig=document.querySelectorAll(".signature path");
   sig.forEach(p=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;});
     gsap.from(".brand span, .nav-r > *",{y:-20,opacity:0,stagger:.08,duration:.8,delay:.3});
   const st=gsap.timeline({defaults:{ease:"power2.inOut"},scrollTrigger:{trigger:".hero",start:"top top",end:"+=260%",scrub:1.6,pin:true,invalidateOnRefresh:true}});
-  st.to(".portrait",{scale:.46,y:"29.2vh",duration:.5},0)
+  const cardBox=()=>{const w=Math.min(.52*innerHeight,.4*innerWidth),h=w*.825;return {w,h,t:(innerHeight-h)/2}};
+  const pSc=()=>{const c=cardBox();return Math.max(1.6*c.h/port.offsetHeight,1.15*c.w/port.offsetWidth)};
+  st.to(".portrait",{scale:()=>pSc(),y:()=>{const c=cardBox(),top=port.offsetTop;return c.t-.123*c.h-top},duration:.5},0)
     .fromTo(".portrait img:first-child",{filter:"grayscale(0) contrast(1)"},{filter:"grayscale(1) contrast(1.1)",duration:.4},.1)
     .to(".frame",{clipPath:()=>{const w=Math.min(.52*innerHeight,.4*innerWidth),h=w*.825,t=(innerHeight-h)/2,x=(innerWidth-w)/2;return `inset(${t}px ${x}px ${t}px ${x}px)`},backgroundColor:"#c9c9c1",duration:.5},0)
     .to(".contours",{opacity:.15,duration:.5},0)
@@ -442,7 +449,7 @@ if(window.gsap && !reduce){
     .to(".big-words",{opacity:1,duration:.3},.2)
     .to(sig,{strokeDashoffset:0,duration:.4,stagger:.08,ease:"power1.inOut"},.22)
     .to(".hero-foot",{opacity:1,duration:.2},.5)
-    .to(".mk",{opacity:0,x:-30,duration:.12},0);
+    .fromTo(".mk",{opacity:1,x:0},{opacity:0,x:-30,duration:.12,immediateRender:false},0);
   const nav=document.getElementById("nav");
   const navCheck=()=>{const y=40;const dark=[...document.querySelectorAll(".hero,.stock,footer")].some(el=>{const r=el.getBoundingClientRect();if(r.top>y||r.bottom<y)return false;return !el.classList.contains("hero")||st.scrollTrigger.progress>.15;});nav.classList.toggle("dark",dark);};
   addEventListener("scroll",navCheck,{passive:true});navCheck();
