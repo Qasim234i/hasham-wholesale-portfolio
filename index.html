@@ -184,7 +184,7 @@ html,body{overflow-x:clip}
   .brand .b1,.brand .b2{font-size:20px}
   .shop-btn{padding:0 16px;font-size:13px}
   .hw span{font-size:15vw}
-  #hw1{left:5vw;top:22%}#hw2{right:5vw;top:31%}
+  #hw1{left:5vw;top:15%}#hw2{right:5vw;top:24%}
   .ticker-track{font-size:24px;padding:10px 0}
   .stock p{font-size:16px}
   .cats{gap:6px}.cats button{padding:8px 14px}
@@ -199,10 +199,12 @@ html,body{overflow-x:clip}
   nav{transition:color .4s,background .3s}
   nav.scrolled{background:rgba(241,239,233,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
   nav.scrolled.dark{background:rgba(15,17,16,.88)}
-  .portrait{width:140vw!important;height:auto!important;bottom:-2vh!important}
+  .portrait{width:140vw!important;height:auto!important;bottom:3vh!important}
   .mk{left:12px;bottom:3vh;padding:10px 10px 6px;border-radius:14px;background:rgba(244,243,239,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 8px 24px -10px rgba(0,0,0,.35)}
-  .mk-label{font-size:10px;gap:6px;margin-bottom:6px}.mk-label::before{width:5px;height:5px}
-  .mk a{gap:5px;padding:6px 2px}.mk a+a{padding-top:9px;margin-top:2px}
+  .mk{display:grid;grid-template-columns:auto auto;align-items:end;gap:0 10px;padding:8px 12px 4px}
+  .mk a{width:auto}
+  .mk-label{grid-column:1/-1;font-size:10px;gap:6px;margin-bottom:6px}.mk-label::before{width:5px;height:5px}
+  .mk a{gap:5px;padding:6px 2px}.mk a+a{border-top:0;border-left:1.5px solid #cfcdc5;padding:6px 2px 6px 10px;margin-top:0}
   .mk svg{height:32px}.mk span{font-size:8.5px;letter-spacing:.14em}
   .float-wa{width:52px;height:52px;right:16px;bottom:16px}
 }
@@ -432,7 +434,7 @@ if(window.gsap && !reduce){
   gsap.from(".hw i",{yPercent:110,duration:1.1,ease:"power4.out",stagger:.045,delay:.2});
   gsap.to("#hw1",{x:12,duration:3.5,ease:"sine.inOut",yoyo:true,repeat:-1});
   gsap.to("#hw2",{x:-12,duration:3.5,ease:"sine.inOut",yoyo:true,repeat:-1});
-  gsap.from(".mk > *",{x:-40,opacity:0,duration:1,delay:.6,stagger:.08,ease:"power3.out"});
+  gsap.from(".mk-label, .mk a > *",{x:-40,opacity:0,duration:1,delay:.6,stagger:.08,ease:"power3.out"});
   // hero scroll scene (pinned)
   document.querySelectorAll(".bw-row").forEach(r=>{const d=+r.dataset.dir;gsap.fromTo(r,{xPercent:d<0?0:-33.33},{xPercent:d<0?-33.33:0,duration:30,ease:"none",repeat:-1});});
   const sig=document.querySelectorAll(".signature path");
