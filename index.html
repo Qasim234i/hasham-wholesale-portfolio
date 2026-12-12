@@ -338,7 +338,7 @@ catsEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)ret
 document.querySelector(".market").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;market=b.dataset.m;shown=PAGE;document.querySelectorAll(".market button").forEach(x=>x.classList.toggle("on",x===b));render();});
 
 function card(p){
-  const msg=encodeURIComponent(`Hi Hasham, is this available?\n\nProduct: ${p.n}\nMarket: ${p.m} stock\nWholesale price: ${p.price}\n\nHow many units can you supply?`);
+  const msg=encodeURIComponent(`Hi Hasham, is this available?\n\nProduct: ${p.n}\nMarket: ${p.m} stock\n\nHow many units can you supply?`);
   const ebay=p.eb||((p.m==="UK"?"https://www.ebay.co.uk":"https://www.ebay.com")+"/sch/i.html?_nkw="+encodeURIComponent(p.n));
   const pic=p.img?`<img class="emoji pimg" src="${p.img}" alt="" loading="lazy">`:`<span class="emoji">${EMOJI[p.c]||"📦"}</span>`;
   const st=/transit/i.test(p.st)?"In transit — arriving soon":/demand/i.test(p.st)?"Available on demand":"Limited stock left";
@@ -349,7 +349,7 @@ function card(p){
       <div class="card-cat">${p.c}</div>
       <h3>${esc(p.n)}</h3>
       <div class="sold">${st}</div>
-      <div class="meta"><span>Wholesale<br><b>${p.price}</b> /unit</span><span class="div"></span><span>In stock<span class="moq">${p.qty?esc(p.qty)+" units":"Ask"}</span></span></div>
+      <div class="meta"><span>In stock<span class="moq">${p.qty?esc(p.qty)+" units":"Ask"}</span></span></div>
       <div class="actions">
         <a class="a-wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${msg}">Ask availability</a>
         <a class="a-eb" target="_blank" rel="noopener" href="${esc(ebay)}">View on eBay ↗</a>
