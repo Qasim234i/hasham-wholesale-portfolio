@@ -162,6 +162,45 @@ footer .cta a{color:var(--acid)}
 .float-wa svg{width:30px;height:30px;fill:#fff}
 .reveal{opacity:0;transform:translateY(40px)}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+
+/* spacing + responsive pass */
+html,body{overflow-x:clip}
+.display{line-height:.95;letter-spacing:.01em}
+.eyebrow{margin-bottom:var(--s5)}
+.h2{margin-bottom:var(--s2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 30px;border-radius:99px;font-weight:800;font-size:15px;letter-spacing:.02em;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-wa{background:var(--wa);color:#fff;box-shadow:0 12px 30px -12px rgba(31,170,89,.7)}
+.stock .h2{margin-top:var(--s3)}
+.stock p{margin:var(--s6) auto var(--s7)}
+.shop-head .h2{margin-bottom:0}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stat span,.stat p{display:block;margin-top:var(--s2);line-height:1.4}
+.about p{max-width:60ch}
+.foot-row{line-height:1.6}
+@media (max-width:760px){
+  :root{--section:72px;--gutter:20px}
+  nav{padding:16px 20px}
+  .brand .b1,.brand .b2{font-size:20px}
+  .shop-btn{padding:0 16px;font-size:13px}
+  .hw span{font-size:15vw}
+  #hw1{left:5vw;top:22%}#hw2{right:5vw;top:31%}
+  .ticker-track{font-size:24px;padding:10px 0}
+  .stock p{font-size:16px}
+  .cats{gap:6px}.cats button{padding:8px 14px}
+  .market{display:flex;width:100%}.market button{flex:1;padding:11px 10px}
+  .card-body{padding:var(--s4) var(--s5) var(--s5)}
+  .platforms{padding:var(--s8) var(--gutter)}
+  .platforms .row div{padding:22px 14px}
+  .about{gap:var(--s6)}.about p{font-size:16px}
+  .stat{padding:20px}.stat b{font-size:42px}
+  footer{padding-bottom:96px}
+  .foot-row{margin-top:var(--s7)}
+  nav{transition:color .4s,background .3s}
+  nav.scrolled{background:rgba(241,239,233,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+  nav.scrolled.dark{background:rgba(15,17,16,.88)}
+  .float-wa{width:52px;height:52px;right:16px;bottom:16px}
+}
 </style>
 </head>
 <body>
@@ -421,5 +460,6 @@ if(window.gsap && !reduce){
   document.querySelectorAll(".reveal").forEach(el=>{el.style.opacity=1;el.style.transform="none"});
 }
 </script>
+<script>addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>innerHeight*2.4),{passive:true})</script>
 </body>
 </html>
