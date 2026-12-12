@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hasham Aziz — UK & USA Wholesale Stock Provider</title>
+<meta name="description" content="Trusted UK & USA wholesale stock for eBay, Etsy, Walmart and Amazon sellers. Hot-selling kitchen, household, beauty, electronics and more.">
+<link rel="preload" as="image" href="hasham.webp" fetchpriority="high">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=JetBrains+Mono:wght@600;700&family=DM+Serif+Display&family=Inter+Tight:wght@800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* spacing scale (4px base, like Tailwind/shadcn) */
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;
+  --gutter:clamp(20px,4vw,56px);--section:clamp(80px,10vw,144px);--maxw:1440px;--radius:16px;
+  --ink:#0f1110; --paper:#f1efe9; --acid:#d4ff3a; --muted:#6b6d68; --line:#d9d6cd; --card:#fbfaf6;
+  --wa:#1faa59;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html.lenis,html.lenis body{height:auto}.lenis-smooth{scroll-behavior:auto!important}
+body{font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.display{font-family:Anton,Impact,sans-serif;text-transform:uppercase;letter-spacing:.005em;line-height:.88}
+
+/* cursor */
+.cursor{position:fixed;left:0;top:0;width:14px;height:14px;border-radius:50%;background:var(--acid);mix-blend-mode:difference;pointer-events:none;z-index:999;transform:translate(-50%,-50%);transition:width .25s,height .25s}
+.cursor.big{width:64px;height:64px}
+@media (hover:none){.cursor{display:none}}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:flex-start;padding:22px 30px;pointer-events:none;color:var(--ink);transition:color .4s}
+nav > *{pointer-events:auto}
+nav.dark{color:var(--paper)}
+.brand{display:flex;flex-direction:column;line-height:.86;text-transform:uppercase}
+.brand .b1{font-family:"DM Serif Display",Georgia,serif;font-size:27px;letter-spacing:.01em}
+.brand .b2{font-family:"Inter Tight",Inter,sans-serif;font-weight:900;font-size:27px;letter-spacing:-.01em}
+.nav-r{display:flex;gap:10px}
+.shop-btn,.menu-btn{height:54px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;transition:transform .25s}
+.shop-btn{gap:8px;background:var(--acid);color:var(--ink);font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;padding:0 22px}
+.shop-btn svg{width:18px;height:18px}
+.menu-btn{width:54px;border:1.5px solid currentColor;flex-direction:column;gap:6px;background:transparent}
+.menu-btn i{display:block;width:20px;height:2px;background:currentColor}
+.shop-btn:hover,.menu-btn:hover{transform:translateY(-2px)}
+
+/* hero (pinned scroll scene) */
+.hero{position:relative;height:100vh;overflow:hidden;background:#f4f3ef}
+.contours{position:absolute;inset:-20%;width:140%;height:140%;z-index:0;pointer-events:none;opacity:.4}
+.contours path{fill:none;stroke:#d8d6cf;stroke-width:1}
+.hero-bg{position:absolute;inset:0;background:#262a1e;z-index:0}
+.frame{position:absolute;inset:0;background:#f4f3ef;overflow:hidden;z-index:2;clip-path:inset(0px 0px 0px 0px)}
+.big-words{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:.4vw;z-index:1;opacity:0}
+.bw-row{display:flex;white-space:nowrap;line-height:.95;text-transform:uppercase}
+.bw-row span{padding-right:3vw}
+.bw-a{font-family:"DM Serif Display",Georgia,serif;font-size:9.5vw;color:var(--acid);letter-spacing:-.01em}
+.bw-b{font-family:"Inter Tight",Inter,sans-serif;font-weight:900;font-size:9.5vw;color:var(--paper);letter-spacing:-.03em}
+.hw{position:absolute;inset:0;pointer-events:none}
+.hw span{position:absolute;top:31%;font-family:Anton,sans-serif;font-size:11.5vw;line-height:1.05;color:rgba(20,22,19,.14);text-transform:uppercase;transform:skewX(-10deg);display:inline-block;overflow:hidden;white-space:nowrap}
+#hw1{left:3vw}#hw2{right:3vw}
+.hw i{display:inline-block;font-style:normal}
+.mk{position:absolute;left:24px;bottom:4vh;z-index:3;display:flex;flex-direction:column;align-items:center;font-family:"JetBrains Mono",ui-monospace,monospace;color:var(--ink)}
+.mk-label{align-self:flex-start;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;letter-spacing:.18em;margin-bottom:10px}
+.mk-label::before{content:"";width:7px;height:7px;border-radius:50%;background:#f5821f}
+.mk a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 6px;transition:transform .25s}
+.mk a:hover{transform:translateY(-3px)}
+.mk a+a{border-top:1.5px solid #cfcdc5;margin-top:4px;padding-top:14px}
+.mk svg{height:58px;width:auto;overflow:visible}
+.mk span{font-size:14px;font-weight:600;letter-spacing:.2em;white-space:nowrap}
+@media (max-width:760px){.mk{display:none}.hw span{font-size:17vw}}
+.portrait{clip-path:inset(0% 0% 0% 0%);position:absolute;left:50%;bottom:-43vh;height:149vh;aspect-ratio:1184/1328;transform:translateX(-50%);z-index:2;transform-origin:50% 0}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom}
+.portrait .reveal-img{filter:grayscale(1) contrast(1.4) brightness(1.05);clip-path:circle(0px at 50% 50%)}
+.portrait .reveal-tint{position:absolute;inset:0;background:var(--acid);mix-blend-mode:color;opacity:.9;clip-path:circle(0px at 50% 50%);-webkit-mask:url(hasham.webp) bottom/contain no-repeat;mask:url(hasham.webp) bottom/contain no-repeat}
+.photo-card{position:absolute;left:50%;top:50%;width:min(52vh,40vw);aspect-ratio:4/3.3;transform:translate(-50%,-50%);z-index:1;background:#c9c9c1;overflow:hidden;opacity:0}
+.photo-card img{width:100%;height:100%;object-fit:cover;object-position:50% 10%;filter:grayscale(1) contrast(1.1)}
+.signature{position:absolute;left:50%;top:52%;width:min(96vw,1150px);transform:translate(-50%,-50%);z-index:3;overflow:visible;pointer-events:none}
+.signature path{fill:none;stroke:var(--acid);stroke-width:8;stroke-linecap:round;stroke-linejoin:round}
+.hero-foot{position:absolute;left:0;right:0;bottom:28px;text-align:center;color:var(--paper);font-size:11px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;z-index:3;opacity:0}
+@media (max-width:760px){.portrait{height:auto;width:150vw;bottom:-20vh}.photo-card{width:70vw}.brand .b1,.brand .b2{font-size:22px}.shop-btn,.menu-btn{height:46px}.menu-btn{width:46px}}
+
+/* ticker */
+.ticker{background:var(--acid);color:var(--ink);overflow:hidden;border-block:2px solid var(--ink)}
+.ticker-track{display:flex;white-space:nowrap;font-family:Anton,sans-serif;font-size:34px;text-transform:uppercase;padding:12px 0}
+.ticker-track span{padding:0 22px}
+.ticker-track span::after{content:"✦";margin-left:44px}
+
+/* sections */
+section{padding:var(--section) var(--gutter)}
+section > *,.platforms > *,footer > *{max-width:var(--maxw);margin-left:auto;margin-right:auto}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:var(--s4)}
+.h2{font-size:clamp(48px,8vw,120px)}
+
+/* stock alert */
+.stock{background:var(--ink);color:var(--paper);text-align:center;position:relative;overflow:hidden}
+.stock .big{font-size:clamp(90px,22vw,340px);color:var(--acid)}
+.stock .h2{margin-top:-1vw}
+.stock p{max-width:620px;margin:28px auto 34px;color:#bdbbb4;font-size:17px;line-height:1.6}
+
+/* shop */
+.shop-head{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s6);flex-wrap:wrap;margin-bottom:var(--s7)}
+.market{display:inline-flex;background:#e4e1d8;border-radius:99px;padding:5px}
+.market button{padding:11px 22px;border-radius:99px;font-weight:700;font-size:14px;transition:background .25s,color .25s}
+.market button.on{background:var(--ink);color:var(--paper)}
+.cats{display:flex;gap:var(--s2);flex-wrap:wrap;margin-bottom:var(--s6)}
+.cats button{padding:10px 18px;border:1.5px solid var(--ink);border-radius:99px;font-size:13px;font-weight:600;transition:background .2s,color .2s}
+.cats button.on,.cats button:hover{background:var(--ink);color:var(--paper)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s5);padding-bottom:120px}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:820px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:540px){.grid{grid-template-columns:1fr;padding-bottom:0}}
+.card{--py:0px;transform:translateY(var(--py));background:#fbfaf8;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(0,0,0,.04),0 20px 40px -24px rgba(0,0,0,.25);transition:transform .35s,box-shadow .35s}
+.card:hover{transform:translateY(calc(var(--py) - 6px));box-shadow:0 1px 2px rgba(0,0,0,.04),0 30px 50px -24px rgba(0,0,0,.35)}
+.thumb{position:relative;aspect-ratio:4/3.1;display:grid;place-items:center;font-size:96px;margin:4px 4px 0;border-radius:24px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' fill='none' stroke='%23d9d6cf' stroke-width='1'%3E%3Cpath d='M-20 210C60 150 120 250 200 190S330 60 420 110'/%3E%3Cpath d='M-20 240C70 180 130 280 210 220S340 90 420 140'/%3E%3Cpath d='M-20 180C50 120 110 220 190 160S320 30 420 80'/%3E%3Cpath d='M-20 270C80 210 140 310 220 250S350 120 420 170'/%3E%3Cpath d='M-20 150C40 90 100 190 180 130S310 0 420 50'/%3E%3Cpath d='M-20 120C30 60 90 160 170 100S300 -30 420 20'/%3E%3C/svg%3E") center/cover,#efeeeb}
+.thumb .emoji{filter:drop-shadow(0 14px 12px rgba(0,0,0,.18));transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.thumb .pimg{width:68%;height:78%;object-fit:contain;mix-blend-mode:multiply}
+.card:hover .thumb .emoji{transform:scale(1.12) rotate(-5deg)}
+.tag{position:absolute;top:16px;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:7px 13px;border-radius:99px;line-height:1}
+.tag.hot{right:16px;background:var(--ink);color:var(--acid)}
+.tag.flag{left:16px;background:#fff;color:var(--ink);border:1px solid #e3e1db;font-size:13px}
+.card-body{padding:var(--s5) var(--s5) var(--s5);display:flex;flex-direction:column;gap:var(--s2);flex:1}
+.card-cat{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#77786f}
+.card h3{font-size:19px;line-height:1.25;font-weight:800;letter-spacing:-.01em}
+.sold{font-size:14px;color:#c62f2f;font-weight:600}
+.meta{display:grid;grid-template-columns:1fr auto 1fr;gap:var(--s4);align-items:center;font-size:13px;color:#77786f;margin-top:var(--s3)}
+.meta .div{width:1px;height:36px;background:#e3e1db}
+.meta b{color:var(--ink);font-size:24px;font-weight:800}
+.meta .moq{color:var(--ink);font-size:15px;display:block;margin-top:2px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3);margin-top:var(--s4)}
+.actions a{display:flex;justify-content:center;align-items:center;gap:6px;padding:13px 8px;border-radius:12px;font-size:14px;font-weight:700;white-space:nowrap;transition:transform .2s,background .2s,color .2s}
+.actions a:hover{transform:translateY(-2px)}
+.a-wa{background:var(--acid);color:var(--ink)}
+.a-eb{border:1.5px solid var(--ink);color:var(--ink)}
+.a-eb:hover{background:var(--ink);color:var(--paper)}
+.empty{grid-column:1/-1;text-align:center;padding:60px;color:var(--muted)}
+
+/* platforms */
+.platforms{background:var(--acid);padding:var(--s9) var(--gutter)}
+.platforms .row{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--ink)}
+.platforms .row div{padding:28px 18px;border-right:2px solid var(--ink)}
+.platforms .row div:last-child{border-right:0}
+.platforms .row b{display:block;font-family:Anton,sans-serif;font-size:clamp(34px,5vw,64px);text-transform:uppercase}
+.platforms .row span{font-size:14px;font-weight:600}
+@media (max-width:760px){.platforms .row{grid-template-columns:1fr 1fr}.platforms .row div:nth-child(2){border-right:0}}
+
+/* about */
+.about{display:grid;grid-template-columns:1.1fr 1fr;gap:var(--s8);align-items:center}
+.about p{font-size:18px;line-height:1.65;color:#3a3c38;margin-top:22px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4)}
+.stat{background:var(--ink);color:var(--paper);border-radius:18px;padding:28px}
+.stat b{font-family:Anton,sans-serif;font-size:56px;color:var(--acid);display:block}
+@media (max-width:860px){.about{grid-template-columns:1fr}}
+
+/* footer */
+footer{background:var(--ink);color:var(--paper);padding:var(--section) var(--gutter) var(--s6);overflow:hidden}
+footer .cta{font-size:clamp(60px,14vw,230px)}
+footer .cta a{color:var(--acid)}
+.foot-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:var(--s5);margin-top:var(--s8);padding-top:var(--s5);border-top:1px solid #2c2e2b;font-size:13px;color:#9a9891}
+
+.float-wa{position:fixed;right:20px;bottom:20px;z-index:60;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 25px rgba(0,0,0,.3)}
+.float-wa svg{width:30px;height:30px;fill:#fff}
+.reveal{opacity:0;transform:translateY(40px)}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="cursor"></div>
+
+<nav id="nav">
+  <a href="#top" class="brand"><span class="b1">Hasham</span><span class="b2">Aziz</span></a>
+  <div class="nav-r">
+    <a href="#shop" class="shop-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Shop</a>
+    <a href="#categories" class="menu-btn" aria-label="Categories"><i></i><i></i></a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="big-words">
+    <div class="bw-row bw-a" data-dir="-1"><span>UK & USA wholesale stock ·</span><span>UK & USA wholesale stock ·</span><span>UK & USA wholesale stock ·</span></div>
+    <div class="bw-row bw-b" data-dir="1"><span>Trusted reliable seller ·</span><span>Trusted reliable seller ·</span><span>Trusted reliable seller ·</span></div>
+  </div>
+  <div class="frame">
+    <svg class="contours" id="contours" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="hw" aria-hidden="true"><span id="hw1">Stock</span><span id="hw2">Provider</span></div>
+    <div class="portrait">
+      <img src="hasham.webp" alt="Hasham Aziz">
+      <img class="reveal-img" src="hasham.webp" alt="" aria-hidden="true">
+      <div class="reveal-tint"></div>
+    </div>
+  </div>
+  <div class="mk">
+    <div class="mk-label">STOCK</div>
+    <a href="#shop" data-market="UK"><svg viewBox="0 0 120 50" aria-hidden="true"><defs><clipPath id="ukc"><path d="M2 8 L108 2 Q118 2 112 10 L92 16 L104 44 L84 46 L68 28 L52 30 L18 40 Z"/></clipPath></defs>
+<g clip-path="url(#ukc)"><rect width="120" height="50" fill="#1e3a8a"/><path d="M0 0L120 50M120 0L0 50" stroke="#fff" stroke-width="12"/><path d="M0 0L120 50M120 0L0 50" stroke="#c8102e" stroke-width="4"/><path d="M60 0V50M0 25H120" stroke="#fff" stroke-width="14"/><path d="M60 0V50M0 25H120" stroke="#c8102e" stroke-width="8"/></g>
+<path d="M2 8 L108 2 Q118 2 112 10 L92 16 L104 44 L84 46 L68 28 L52 30 L18 40 Z" fill="none" stroke="#111" stroke-width="3" stroke-linejoin="round"/></svg><span>UNITED KINGDOM</span></a>
+    <a href="#shop" data-market="USA"><svg viewBox="0 0 130 64" aria-hidden="true"><g fill="#1b1b1b"><path d="M22 58c-10-8-14-22-10-38 3 12 6 22 12 34z"/><ellipse cx="14" cy="22" rx="3" ry="7" transform="rotate(-20 14 22)"/><ellipse cx="11" cy="34" rx="3" ry="7" transform="rotate(-40 11 34)"/><ellipse cx="13" cy="46" rx="3" ry="7" transform="rotate(-60 13 46)"/><ellipse cx="22" cy="14" rx="3" ry="7" transform="rotate(20 22 14)"/>
+<path d="M108 58c10-8 14-22 10-38-3 12-6 22-12 34z"/><ellipse cx="116" cy="22" rx="3" ry="7" transform="rotate(20 116 22)"/><ellipse cx="119" cy="34" rx="3" ry="7" transform="rotate(40 119 34)"/><ellipse cx="117" cy="46" rx="3" ry="7" transform="rotate(60 117 46)"/><ellipse cx="108" cy="14" rx="3" ry="7" transform="rotate(-20 108 14)"/></g>
+<path d="M65 4 L94 16 L65 28 L36 16 Z" fill="#eceae4" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><path d="M58 7 L87 19" stroke="#111" stroke-width="1.5"/>
+<path d="M36 16 L65 28 L65 62 L36 50 Z" fill="#1e3a8a" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/><g fill="#fff"><circle cx="44" cy="28" r="1.6"/><circle cx="52" cy="31" r="1.6"/><circle cx="58" cy="34" r="1.6"/><circle cx="44" cy="36" r="1.6"/><circle cx="52" cy="39" r="1.6"/><circle cx="58" cy="42" r="1.6"/><circle cx="44" cy="44" r="1.6"/><circle cx="52" cy="47" r="1.6"/></g>
+<path d="M65 28 L94 16 L94 50 L65 62 Z" fill="#fff"/><g stroke="#c8102e" stroke-width="3.2"><path d="M65 33 L94 21"/><path d="M65 41 L94 29"/><path d="M65 49 L94 37"/><path d="M65 57 L94 45"/></g><path d="M65 28 L94 16 L94 50 L65 62 Z" fill="none" stroke="#111" stroke-width="2.5" stroke-linejoin="round"/></svg><span>UNITED STATES</span></a>
+  </div>
+  <svg class="signature" viewBox="0 0 560 240" aria-hidden="true">
+    <path d="M20 160 C60 70 110 20 135 40 C160 62 95 175 82 200 C120 125 170 82 192 92 C205 102 172 160 178 166 C192 152 220 112 236 116 C252 121 226 162 242 162 C262 162 282 102 300 106 C316 111 292 166 312 161 C332 156 352 112 372 114 C388 116 362 172 388 166 C424 156 462 82 522 62"/>
+    <path d="M60 205 C200 175 360 135 540 122"/>
+  </svg>
+  <div class="hero-foot">Hasham Aziz · UK & USA Wholesale</div>
+</header>
+
+<div class="ticker"><div class="ticker-track" id="ticker"></div></div>
+
+<section class="stock">
+  <div class="eyebrow" style="color:#8d8b85">Stock alert</div>
+  <div class="display big" id="pct">30%</div>
+  <h2 class="display h2">Stock is still here</h2>
+  <p>Only around 30% of this round's stock is left. Can't see the product you need? Message me on WhatsApp with the item, quantity and UK or USA, and I'll check it for you.</p>
+  <a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/923243660661?text=Hi%20Hasham%2C%20I%27m%20looking%20for%20a%20product%20that%27s%20not%20on%20your%20site.">Ask on WhatsApp</a>
+</section>
+
+<section id="shop">
+  <div class="shop-head">
+    <div>
+      <div class="eyebrow">Wholesale inventory</div>
+      <h2 class="display h2 reveal">Hot sellers<br>right now</h2>
+    </div>
+    <div class="market" role="tablist" aria-label="Market">
+      <button class="on" data-m="all">All</button>
+      <button data-m="UK">🇬🇧 UK stock</button>
+      <button data-m="USA">🇺🇸 USA stock</button>
+    </div>
+  </div>
+  <div class="cats" id="categories"></div>
+  <div class="grid" id="grid"></div>
+  <div style="text-align:center;margin-top:var(--s7)"><button class="btn btn-acid" id="more" hidden>Show more products</button></div>
+</section>
+
+<div class="platforms">
+  <div class="eyebrow" style="color:var(--ink)">Built for sellers on</div>
+  <div class="row">
+    <div><b>eBay</b><span>Top-rated listings</span></div>
+    <div><b>Etsy</b><span>Gift & home trends</span></div>
+    <div><b>Walmart</b><span>Marketplace best sellers</span></div>
+    <div><b>Amazon</b><span>FBA-ready stock</span></div>
+  </div>
+</div>
+
+<section id="about" class="about">
+  <div>
+    <div class="eyebrow">About Hasham</div>
+    <h2 class="display h2 reveal">Your stock,<br>sorted.</h2>
+    <p class="reveal">I'm Hasham Aziz. I supply genuine UK and USA stock to online sellers. I track what's selling on eBay, Etsy and Walmart each week, buy it in bulk, and pass on the price to you. You check availability on WhatsApp, we agree the quantity, and it ships.</p>
+  </div>
+  <div class="stats">
+    <div class="stat reveal"><b>UK+US</b>Warehouses to source from</div>
+    <div class="stat reveal"><b>100%</b>Genuine, branded products</div>
+    <div class="stat reveal"><b>24h</b>Typical WhatsApp reply</div>
+    <div class="stat reveal"><b>Bulk</b>Case and pallet quantities</div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="eyebrow" style="color:#8d8b85">Let's talk stock</div>
+  <div class="display cta">Need a product?<br><a target="_blank" rel="noopener" href="https://wa.me/923243660661">WhatsApp me →</a></div>
+  <div class="foot-row">
+    <span>© 2026 Hasham Aziz · UK & USA Wholesale Stock Provider</span>
+    <span>WhatsApp: 0324 3660661</span>
+  </div>
+</footer>
+
+<a class="float-wa" aria-label="Chat on WhatsApp" target="_blank" rel="noopener" href="https://wa.me/923243660661">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
+</a>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="products.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+const WA = "923243660661";
+// p = platform the item is trending on. Prices are wholesale per unit (placeholder — edit to your real prices).
+const products = window.PRODUCTS || [];
+const EMOJI={"Perfumes":"🧴","Health & Supplements":"💊","Beauty & Skincare":"✨","Hair Care":"💇","Pets & Animals":"🐾","Electronics & Gaming":"🎮","Tools & Auto":"🛠️","Home & Lifestyle":"🏠"};
+const PAGE=24; let shown=PAGE;
+
+let market="all", cat="All";
+const cats=["All",...new Set(products.map(p=>p.c))];
+const catsEl=document.getElementById("categories"), grid=document.getElementById("grid");
+
+catsEl.innerHTML=cats.map(c=>`<button class="${c==="All"?"on":""}" data-c="${c}">${c}</button>`).join("");
+catsEl.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.c;shown=PAGE;catsEl.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));render();});
+document.querySelector(".market").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;market=b.dataset.m;shown=PAGE;document.querySelectorAll(".market button").forEach(x=>x.classList.toggle("on",x===b));render();});
+
+function card(p){
+  const msg=encodeURIComponent(`Hi Hasham, is this available?\n\nProduct: ${p.n}\nMarket: ${p.m} stock\nWholesale price: ${p.price}\n\nHow many units can you supply?`);
+  const ebay=p.eb||((p.m==="UK"?"https://www.ebay.co.uk":"https://www.ebay.com")+"/sch/i.html?_nkw="+encodeURIComponent(p.n));
+  const pic=p.img?`<img class="emoji pimg" src="${p.img}" alt="" loading="lazy">`:`<span class="emoji">${EMOJI[p.c]||"📦"}</span>`;
+  const st=/transit/i.test(p.st)?"In transit — arriving soon":/demand/i.test(p.st)?"Available on demand":"Limited stock left";
+  const esc=t=>t.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  return `<article class="card">
+    <div class="thumb"><span class="tag flag">${p.m==="UK"?"🇬🇧 UK":"🇺🇸 USA"}</span><span class="tag hot">🔥 Hot on eBay</span>${pic}</div>
+    <div class="card-body">
+      <div class="card-cat">${p.c}</div>
+      <h3>${esc(p.n)}</h3>
+      <div class="sold">${st}</div>
+      <div class="meta"><span>Wholesale<br><b>${p.price}</b> /unit</span><span class="div"></span><span>In stock<span class="moq">${p.qty?esc(p.qty)+" units":"Ask"}</span></span></div>
+      <div class="actions">
+        <a class="a-wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${msg}">Ask availability</a>
+        <a class="a-eb" target="_blank" rel="noopener" href="${esc(ebay)}">View on eBay ↗</a>
+      </div>
+    </div></article>`;
+}
+function render(){
+  const all=products.filter(p=>(market==="all"||p.m===market)&&(cat==="All"||p.c===cat));
+  const list=all.slice(0,shown);
+  const more=document.getElementById("more");
+  if(more){more.hidden=all.length<=shown;more.textContent=`Show more products (${all.length-shown} left)`;}
+  grid.innerHTML=list.length?list.map(card).join(""):`<div class="empty">No ${market} stock in this category yet. <a style="text-decoration:underline" target="_blank" href="https://wa.me/${WA}">Ask on WhatsApp</a>.</div>`;
+  animateCards();
+}
+
+// card motion: staggered columns moving at different scroll speeds + reveal-on-enter
+let cardTriggers=[];
+function animateCards(){
+  if(!window.gsap||!window.ScrollTrigger||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  gsap.registerPlugin(ScrollTrigger);cardTriggers.forEach(t=>t.kill());cardTriggers=[];
+  const cards=[...grid.querySelectorAll(".card")];
+  const cols=getComputedStyle(grid).gridTemplateColumns.split(" ").length;
+  cards.forEach((c,i)=>{
+    const col=i%cols;
+    if(cols>1){
+      const off=col%2?110:0, travel=col%2?-140:-40;   // odd columns sit lower and move faster
+      const tw=gsap.fromTo(c,{"--py":off+"px"},{"--py":(off+travel)+"px",ease:"none",
+        scrollTrigger:{trigger:grid,start:"top bottom",end:"bottom top",scrub:.8}});
+      cardTriggers.push(tw.scrollTrigger);
+    }
+    const img=c.querySelector(".emoji"), thumb=c.querySelector(".thumb");
+    const tl=gsap.timeline({scrollTrigger:{trigger:c,start:"top 92%",once:true}});
+    tl.fromTo(c,{clipPath:"inset(0 0 100% 0 round 28px)",opacity:.4},{clipPath:"inset(0 0 0% 0 round 28px)",opacity:1,duration:.9,ease:"power3.out",delay:col*.08})
+      .fromTo(img,{filter:"blur(10px) contrast(1.6) saturate(1.8)",scale:.85},{filter:"blur(0px) contrast(1) saturate(1)",scale:1,duration:.8,ease:"steps(6)"},"<.15")
+      .fromTo(thumb,{backgroundPosition:"0 40px"},{backgroundPosition:"0 0px",duration:1,ease:"power2.out"},"<");
+    cardTriggers.push(tl.scrollTrigger);
+  });
+  ScrollTrigger.refresh();
+}
+addEventListener("resize",()=>{clearTimeout(window.__ac);window.__ac=setTimeout(animateCards,250);});
+render();
+document.getElementById("more").addEventListener("click",()=>{shown+=PAGE;render();});
+document.querySelectorAll(".mk a").forEach(a=>a.addEventListener("click",()=>{const b=document.querySelector(`.market button[data-m="${a.dataset.market}"]`);b&&b.click();}));
+
+// ticker
+const words=["Trusted reliable seller","UK & USA stock","Hot on eBay","Trending on Etsy","Walmart best sellers","Bulk wholesale prices"];
+document.getElementById("ticker").innerHTML=[...words,...words,...words].map(w=>`<span>${w}</span>`).join("");
+
+// cursor
+const cur=document.querySelector(".cursor");
+addEventListener("mousemove",e=>{cur.style.left=e.clientX+"px";cur.style.top=e.clientY+"px"});
+document.addEventListener("mouseover",e=>cur.classList.toggle("big",!!e.target.closest("a,button")));
+
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+if(window.gsap && !reduce){
+  gsap.registerPlugin(ScrollTrigger);
+  // Lenis smooth scrolling, synced with GSAP ScrollTrigger
+  if(window.Lenis){const lenis=new Lenis({lerp:.09,smoothWheel:true});lenis.on("scroll",ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{const t=document.querySelector(a.getAttribute("href"));if(t){e.preventDefault();lenis.scrollTo(t,{offset:a.getAttribute("href")==="#top"?0:-20});}}));}
+  gsap.to("#ticker",{xPercent:-33.33,duration:25,ease:"none",repeat:-1});
+
+  // contour lines background: wavy rings that slowly drift and breathe
+  const svgNS="http://www.w3.org/2000/svg", cont=document.getElementById("contours");
+  const rings=[];
+  for(let i=0;i<22;i++){const p=document.createElementNS(svgNS,"path");cont.appendChild(p);rings.push({p,r:40+i*26,ph:i*.55});}
+  function ringPath(r,ph,t){let d="";for(let k=0;k<=64;k++){const a=k/64*Math.PI*2;const w=1+.12*Math.sin(a*3+ph+t)+.07*Math.sin(a*5-ph*1.3+t*.7);const x=520+Math.cos(a)*r*w*1.15,y=430+Math.sin(a)*r*w;d+=(k?"L":"M")+x.toFixed(1)+" "+y.toFixed(1);}return d+"Z";}
+  let mx=0,my=0;
+  gsap.ticker.add(t=>{rings.forEach(o=>o.p.setAttribute("d",ringPath(o.r,o.ph,t*.35)));});
+  document.querySelector(".hero").addEventListener("mousemove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;gsap.to(cont,{x:mx*-40,y:my*-30,duration:1.2,ease:"power3.out"});});
+
+  // cursor reveal: acid-tinted copy of the photo shows through a circle that trails the cursor
+  const port=document.querySelector(".portrait"), rv=port.querySelectorAll(".reveal-img,.reveal-tint");
+  const R={x:0,y:0,r:0};
+  const applyR=()=>rv.forEach(el=>el.style.clipPath=`circle(${R.r}px at ${R.x}px ${R.y}px)`);
+  port.addEventListener("mousemove",e=>{const b=port.getBoundingClientRect();gsap.to(R,{x:(e.clientX-b.left)/b.width*port.offsetWidth,y:(e.clientY-b.top)/b.height*port.offsetHeight,r:130,duration:.6,ease:"power3.out",onUpdate:applyR});});
+  const hideR=()=>gsap.to(R,{r:0,duration:.5,overwrite:true,onUpdate:applyR});
+  port.addEventListener("mouseleave",hideR);
+  addEventListener("scroll",()=>{if(scrollY>40&&R.r>0)hideR();},{passive:true});
+
+  // STOCK PROVIDER letters
+  ["hw1","hw2"].forEach(id=>{const el=document.getElementById(id);el.innerHTML=[...el.textContent].map(c=>`<i>${c}</i>`).join("");});
+  gsap.from(".hw i",{yPercent:110,duration:1.1,ease:"power4.out",stagger:.045,delay:.2});
+  gsap.to("#hw1",{x:12,duration:3.5,ease:"sine.inOut",yoyo:true,repeat:-1});
+  gsap.to("#hw2",{x:-12,duration:3.5,ease:"sine.inOut",yoyo:true,repeat:-1});
+  gsap.from(".mk",{x:-40,opacity:0,duration:1,delay:.6,ease:"power3.out"});
+  // hero scroll scene (pinned)
+  document.querySelectorAll(".bw-row").forEach(r=>{const d=+r.dataset.dir;gsap.fromTo(r,{xPercent:d<0?0:-33.33},{xPercent:d<0?-33.33:0,duration:30,ease:"none",repeat:-1});});
+  const sig=document.querySelectorAll(".signature path");
+  sig.forEach(p=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;});
+    gsap.from(".brand span, .nav-r > *",{y:-20,opacity:0,stagger:.08,duration:.8,delay:.3});
+  const st=gsap.timeline({defaults:{ease:"power2.inOut"},scrollTrigger:{trigger:".hero",start:"top top",end:"+=260%",scrub:1.6,pin:true,invalidateOnRefresh:true}});
+  st.to(".portrait",{scale:.46,y:"29.2vh",duration:.5},0)
+    .fromTo(".portrait img:first-child",{filter:"grayscale(0) contrast(1)"},{filter:"grayscale(1) contrast(1.1)",duration:.4},.1)
+    .to(".frame",{clipPath:()=>{const w=Math.min(.52*innerHeight,.4*innerWidth),h=w*.825,t=(innerHeight-h)/2,x=(innerWidth-w)/2;return `inset(${t}px ${x}px ${t}px ${x}px)`},backgroundColor:"#c9c9c1",duration:.5},0)
+    .to(".contours",{opacity:.15,duration:.5},0)
+    .to([".frame",".signature"],{opacity:0,duration:.18,ease:"none"},.82)
+    .to(".big-words",{opacity:1,duration:.3},.2)
+    .to(sig,{strokeDashoffset:0,duration:.4,stagger:.08,ease:"power1.inOut"},.22)
+    .to(".hero-foot",{opacity:1,duration:.2},.5)
+    .to(".mk",{opacity:0,x:-30,duration:.12},0);
+  const nav=document.getElementById("nav");
+  const navCheck=()=>{const y=40;const dark=[...document.querySelectorAll(".hero,.stock,footer")].some(el=>{const r=el.getBoundingClientRect();if(r.top>y||r.bottom<y)return false;return !el.classList.contains("hero")||st.scrollTrigger.progress>.15;});nav.classList.toggle("dark",dark);};
+  addEventListener("scroll",navCheck,{passive:true});navCheck();
+
+  // 30% count up
+  const pct=document.getElementById("pct");
+  ScrollTrigger.create({trigger:".stock",start:"top 70%",once:true,onEnter:()=>{
+    const o={v:100};gsap.to(o,{v:30,duration:1.8,ease:"power3.out",onUpdate:()=>pct.textContent=Math.round(o.v)+"%"});
+  }});
+
+  gsap.utils.toArray(".reveal").forEach(el=>gsap.to(el,{opacity:1,y:0,duration:1,ease:"power3.out",scrollTrigger:{trigger:el,start:"top 85%"}}));
+  gsap.from(".platforms .row div",{y:60,opacity:0,stagger:.1,duration:.8,scrollTrigger:{trigger:".platforms",start:"top 80%"}});
+  gsap.from("footer .cta",{yPercent:30,opacity:0,duration:1.2,ease:"power4.out",scrollTrigger:{trigger:"footer",start:"top 75%"}});
+} else {
+  document.querySelectorAll(".reveal").forEach(el=>{el.style.opacity=1;el.style.transform="none"});
+}
+</script>
+</body>
+</html>
